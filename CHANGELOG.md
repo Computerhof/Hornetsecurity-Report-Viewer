@@ -6,6 +6,12 @@ Versionierung nach [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+### Geändert
+
+- Dependabot: Versions-Updates für npm und GitHub Actions erst 7 Tage nach Veröffentlichung
+  einer neuen Version (`cooldown`), als Schutz vor kompromittierten Paketversionen;
+  Sicherheitsupdates kommen weiterhin sofort.
+
 ## [2.0.0] - 2026-10-23
 
 Lizenzwechsel auf PolyForm Shield 1.0.0; dazu Linter, Doku-Gate und Abhängigkeitsprüfung als

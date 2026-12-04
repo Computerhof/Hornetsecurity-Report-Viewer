@@ -133,8 +133,8 @@ nach `main` gemergt werden kann:
 7. **Abhängigkeiten prüfen:** Neue oder geänderte Pakete und Actions dürfen keine bekannten
    Sicherheitslücken und keine GPL/AGPL-Lizenz mitbringen.
 
-Dependabot hält npm-Pakete und Actions aktuell (wöchentlich, gebündelt, Sicherheitsupdates
-sofort). Details zu allen Checks stehen in [CONTRIBUTING.md](CONTRIBUTING.md#pull-request-checks).
+Dependabot hält npm-Pakete und Actions aktuell (wöchentlich, gebündelt, neue Versionen erst nach
+7 Tagen Wartezeit, Sicherheitsupdates sofort). Details zu allen Checks stehen in [CONTRIBUTING.md](CONTRIBUTING.md#pull-request-checks).
 
 Releases baut der [Release-Workflow](.github/workflows/release.yml) aus einem Tag `vX.Y.Z`. Er
 bricht ab, wenn Tag und `package.json` nicht übereinstimmen.

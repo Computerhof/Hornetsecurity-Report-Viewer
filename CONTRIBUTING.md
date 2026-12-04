@@ -74,7 +74,9 @@ anderen Fall wirklich keine Doku nötig (z. B. reiner Tippfehler im Code-Komment
 
 Dependabot prüft npm-Pakete und GitHub Actions jeden Montag und bündelt Minor- und
 Patch-Updates je Ökosystem in einem PR (Labels `dependencies` + `javascript` bzw.
-`github-actions`, Commit-Präfix `chore(deps)`). Sicherheitsupdates kommen sofort.
+`github-actions`, Commit-Präfix `chore(deps)`). Neue Versionen schlägt Dependabot erst nach
+einer Wartezeit von 7 Tagen vor (`cooldown`), als Schutz vor kompromittierten Paketversionen.
+Sicherheitsupdates kommen sofort.
 Update-PRs durchlaufen dieselben Checks und werden wie jeder andere PR gemergt.
 
 ## Ablauf
