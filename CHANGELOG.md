@@ -12,6 +12,13 @@ Versionierung nach [Semantic Versioning](https://semver.org/lang/de/).
   einer neuen Version (`cooldown`), als Schutz vor kompromittierten Paketversionen;
   Sicherheitsupdates kommen weiterhin sofort.
 
+### Behoben
+
+- CI: Bei Dependabot-PRs wurden mehrere Läufe sofort abgebrochen, weil jedes von Dependabot
+  gesetzte Label einen eigenen Lauf auslöste und dieser den vorigen abbrach. Der PR erschien
+  dadurch rot, obwohl ein vollständiger Lauf grün war. Labels außer `keine-doku` brechen jetzt
+  keinen Lauf mehr ab.
+
 ## [2.0.0] - 2026-10-23
 
 Lizenzwechsel auf PolyForm Shield 1.0.0; dazu Linter, Doku-Gate und Abhängigkeitsprüfung als
