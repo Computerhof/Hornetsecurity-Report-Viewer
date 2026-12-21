@@ -11,8 +11,16 @@ on:
 permissions:
   contents: read
 
+# Ein neuer Lauf für denselben PR/Branch bricht den laufenden ab (Push, Öffnen, Label "keine-doku").
+# Andere Labels (z. B. die von Dependabot direkt nach dem Öffnen gesetzten) bekommen eine eigene
+# Gruppe: Ihr Lauf bricht keinen anderen ab und wird nicht abgebrochen. Sonst bleiben auf dem
+# PR-Kopf abgebrochene Required Checks stehen und der PR erscheint rot (Status FAILURE).
 concurrency:
-  group: ci-${{ github.ref }}
+  group: >-
+    ci-${{ github.ref }}${{
+    (github.event.action == 'labeled' || github.event.action == 'unlabeled')
+    && github.event.label.name != 'keine-doku'
+    && format('-label-{0}', github.run_id) || '' }}
   cancel-in-progress: true
 
 jobs:

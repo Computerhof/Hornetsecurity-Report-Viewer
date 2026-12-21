@@ -70,6 +70,10 @@ Ausnahmen: Dependabot-PRs, die nur Abhängigkeiten ändern, brauchen keine Doku.
 anderen Fall wirklich keine Doku nötig (z. B. reiner Tippfehler im Code-Kommentar), das Label
 **`keine-doku`** setzen — der Check meldet dann eine Warnung statt eines Fehlers.
 
+Setzen oder Entfernen von `keine-doku` startet die CI neu und bricht einen noch laufenden Lauf
+desselben PRs ab. Andere Labels (z. B. `dependencies`, die Dependabot setzt) starten zwar auch
+einen Lauf, brechen aber keinen ab, damit auf dem PR keine abgebrochenen Checks stehen bleiben.
+
 ### Abhängigkeiten und Dependabot
 
 Dependabot prüft npm-Pakete und GitHub Actions jeden Montag und bündelt Minor- und
